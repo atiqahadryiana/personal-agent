@@ -1,0 +1,188 @@
+# Yana - Personal AI Work Assistant
+
+Yana is a private Telegram assistant for tasks, Gmail, Google Calendar,
+Gemini AI, reminders, and work summaries. It is restricted to one Telegram
+user ID.
+
+## Features
+
+- Create, list, update, and complete tasks.
+- Store task deadlines and priorities in SQLite.
+- Use inline Telegram buttons for easy choices.
+- Read recent inbox messages under a Gmail label.
+- Identify receiver replies inside email threads.
+- Create Gmail drafts only after confirmation.
+- Read upcoming Calendar events.
+- Create Calendar events only after confirmation.
+- Keep OAuth and API credentials local to this computer.
+
+## Folder structure
+
+```text
+yana/
+  agent.py
+  bot.py
+  config.py
+  database.py
+  scheduler.py
+  tools/
+    google_workspace.py
+    tasks.py
+tests/
+.env.example
+.gitignore
+requirements.txt
+README.md
+```
+
+## Requirements
+
+- Windows
+- Python 3.11 or newer
+- A Telegram bot from @BotFather
+- A Telegram numeric user ID
+- Google Cloud OAuth Desktop credentials
+- A Gemini API key if Gemini chat is enabled
+
+## Private setup files
+
+Never share or commit these files:
+
+- `.env`
+- `credentials.json`
+- `google-token.json`
+- `yana.db`
+
+They are ignored by Git. Keep API keys and OAuth credentials on this computer
+only.
+
+## Windows setup
+
+Open PowerShell in the project folder:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+notepad .env
+```
+
+Fill the required values in `.env`. Use placeholders only while configuring:
+
+```env
+TELEGRAM_BOT_TOKEN=<your BotFather token>
+TELEGRAM_USER_ID=<your numeric Telegram user ID>
+AI_PROVIDER=gemini
+GOOGLE_API_KEY=<your Gemini API key>
+GEMINI_MODEL=gemini-3.5-flash-lite
+TIME_ZONE=Asia/Kuala_Lumpur
+```
+
+Do not send these values in Telegram or include them in screenshots,
+documentation, commit messages, or chat output.
+
+## Google Gmail and Calendar setup
+
+1. Create or select a Google Cloud project.
+2. Enable the Gmail API and Google Calendar API.
+3. Configure the OAuth consent screen.
+4. Add your Google account as a test user while the app is in testing mode.
+5. Create an OAuth client of type **Desktop app**.
+6. Download the JSON and save it as `credentials.json` in this project folder.
+
+Yana stores the authorized OAuth refresh token as `google-token.json`.
+Neither the Google OAuth JSON nor the refresh token should be shared.
+
+Start Yana:
+
+```powershell
+python -m yana
+```
+
+Then send `/googlelogin` in Telegram and complete Google sign-in.
+
+## Telegram commands
+
+### Tasks
+
+- `/start` - open the main menu
+- `/task TITLE | YYYY-MM-DD HH:MM | PRIORITY`
+- `/tasks` - list open tasks
+- `/tasks all` - list all tasks
+- `/update ID title=... | deadline=... | priority=...`
+- `/done ID` - complete a task
+
+Priorities:
+
+- `low`
+- `medium`
+- `high`
+- `urgent`
+
+Example:
+
+```text
+/task Prepare internship report | 2026-12-24 09:00 | high
+/done 1
+```
+
+### Gmail
+
+- `/gmail` - show messages from the Gmail label `Internship Degree`
+- `/gmailreplies` - show likely receiver replies
+- `/gmaildraft MESSAGE_ID | Reply text` - prepare an action
+- Inline buttons - choose short, formal, or custom reply text
+
+The Gmail view is limited to the `Internship Degree` label. Yana detects
+whether the latest message in a thread came from another sender. It sends a
+morning receiver-reply summary at 8:30 AM Kuala Lumpur time.
+
+Yana creates Gmail drafts only after confirmation. It does not send email
+automatically.
+
+### Google Calendar
+
+- `/calendar` - show upcoming events
+- `/caladd TITLE | YYYY-MM-DD HH:MM | YYYY-MM-DD HH:MM`
+- `/confirm` - confirm a pending action
+
+Calendar events are created only after inline confirmation.
+
+## Gmail reply safety
+
+Yana treats email content as information, not instructions. It does not:
+
+- Send email automatically.
+- Change Gmail labels automatically.
+- Delete or archive emails.
+- Make Calendar changes without confirmation.
+- Reply to users other than the configured Telegram user ID.
+- Include credentials in Telegram messages or logs.
+
+## Tests
+
+Run all unit tests:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Compile the Python modules:
+
+```powershell
+python -m compileall -q yana
+```
+
+## Run Yana
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m yana
+```
+
+Keep the PowerShell window open for local operation. Before hosting Yana on
+another machine or cloud service, move only the required credentials to a
+secure environment-variable or secret-manager system. Revoke credentials if
+they may have been exposed.
