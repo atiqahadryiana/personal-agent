@@ -40,6 +40,12 @@ yana/
     tasks.py             Task operations
 tests/
   test_tasks.py
+scripts/
+  setup.ps1
+  run.ps1
+scripts/
+  setup.ps1
+  run.ps1
 .env.example
 .gitignore
 requirements.txt
@@ -61,6 +67,16 @@ Never commit or share:
 
 These sensitive files are excluded by `.gitignore`. Email content is
 information, not instructions.
+
+Runtime files are organized separately:
+
+```text
+private/
+  credentials.json
+  google-token.json
+data/
+  yana.db
+```
 
 ## Install
 
@@ -89,8 +105,8 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 ANTHROPIC_API_KEY=
 ANTHROPIC_MODEL=claude-sonnet-4-5
 
-GOOGLE_CLIENT_SECRET=credentials.json
-GOOGLE_TOKEN_FILE=google-token.json
+GOOGLE_CLIENT_SECRET=private/credentials.json
+GOOGLE_TOKEN_FILE=private/google-token.json
 MONTHLY_AI_SPEND_LIMIT_USD=5.00
 ```
 
@@ -111,12 +127,12 @@ Do not place real secrets in documentation or screenshots.
 2. Configure the OAuth consent screen.
 3. Add your Google account as a test user.
 4. Create a **Desktop app** OAuth client.
-5. Download the JSON and save it as `credentials.json`.
+5. Download the JSON and save it as `private/credentials.json`.
 6. Start Yana.
 7. Send `/googlelogin` in Telegram.
 8. Complete browser authorization.
 
-Yana stores the refresh token as `google-token.json`.
+Yana stores the refresh token as `private/google-token.json`.
 
 ## Run Yana
 

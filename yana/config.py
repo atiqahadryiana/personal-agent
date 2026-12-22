@@ -52,8 +52,14 @@ def load_settings() -> Settings:
         monthly_ai_spend_limit_usd=float(os.getenv("MONTHLY_AI_SPEND_LIMIT_USD", "5")),
         log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
         rate_limit_per_minute=int(os.getenv("RATE_LIMIT_PER_MINUTE", "20")),
-        google_client_secret=ROOT_DIR / os.getenv("GOOGLE_CLIENT_SECRET", "credentials.json"),
-        google_token_file=ROOT_DIR / os.getenv("GOOGLE_TOKEN_FILE", "google-token.json"),
-        database_path=ROOT_DIR / "yana.db",
+        google_client_secret=ROOT_DIR / os.getenv(
+            "GOOGLE_CLIENT_SECRET",
+            "private/credentials.json",
+        ),
+        google_token_file=ROOT_DIR / os.getenv(
+            "GOOGLE_TOKEN_FILE",
+            "private/google-token.json",
+        ),
+        database_path=ROOT_DIR / "data/yana.db",
     )
 

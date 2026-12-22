@@ -7,4 +7,6 @@ __pycache__/
 *.log
 credentials.json
 google-token.json
+private/
+data/
 
